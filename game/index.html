@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — a turn-based tactics skirmish</title>
+<style>
+  /* Ashen Banner page shell. The whole game is drawn on one canvas so that a
+     screenshot of the page is a screenshot of the game: board, panels, log,
+     forecast and banners all live in the same 1280x800 frame. */
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #17130f;
+    background-image:
+      radial-gradient(1100px 520px at 50% -8%, #3a2c1c 0%, rgba(58,44,28,0) 62%),
+      radial-gradient(900px 700px at 85% 115%, #232b33 0%, rgba(35,43,51,0) 60%);
+    color: #e8dcc4;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 10px 22px; gap: 10px;
+  }
+  header { text-align: center; line-height: 1.15; }
+  header h1 {
+    margin: 0; font-size: 30px; letter-spacing: 6px; font-weight: 700;
+    color: #f0dfba; text-shadow: 0 2px 0 #000, 0 0 26px rgba(232,164,72,.35);
+  }
+  header h1 .ash { color: #b9b0a0; }
+  header p { margin: 3px 0 0; font-size: 13.5px; color: #b7a888; letter-spacing: .4px; }
+  #frame {
+    position: relative; width: min(1280px, 98vw);
+    border: 1px solid #57462c; border-radius: 10px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.65), 0 0 0 4px #241c12, inset 0 0 0 1px #000;
+    overflow: hidden; background: #201913;
+  }
+  canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+  canvas:focus { outline: 2px solid #d9a84e; outline-offset: -2px; }
+  footer {
+    max-width: 1280px; width: min(1280px, 98vw);
+    display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: space-between;
+    font-size: 13px; color: #a8977a;
+  }
+  footer b { color: #e0cf9f; font-weight: 600; }
+  kbd {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px;
+    background: #2c2317; border: 1px solid #57462c; border-bottom-width: 2px;
+    border-radius: 4px; padding: 0 5px; color: #f0dfba;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="ash">ASHEN</span> BANNER</h1>
+  <p>Five banners hold the ford against the Ashen Company. Forest hides, hills reach, the river decides.</p>
+</header>
+
+<div id="frame">
+  <canvas id="board" width="1280" height="800" tabindex="0"
+          aria-label="Ashen Banner tactics board. Click a blue unit to move and attack."></canvas>
+</div>
+
+<footer>
+  <span><b>Mouse</b> click unit &rarr; blue tiles move, red tiles strike &rarr; read the forecast &rarr; confirm</span>
+  <span><kbd>&larr;&uarr;&darr;&rarr;</kbd> cursor <kbd>Enter</kbd> select/confirm <kbd>Esc</kbd> back
+        <kbd>E</kbd> end turn <kbd>H</kbd> help <kbd>R</kbd> restart <kbd>M</kbd> mute</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
